@@ -132,13 +132,7 @@ export const PROJECTS = [
     des: "",
     link: "https://www.easyhowz.com/",
   },
-  {
-    title: "Modern HTML5 Portfolio",
-    description: "A modern portfolio website built with pure HTML, bootstrap and custom CSS animation.",
-    image: "/projects/real.png",
-    des: "Built with HTML5, Bootstrap and Custom CSS Animation",
-    link: "https://rexisle.github.io/theweboga/",
-  },
+  
   {
     title: "Official football fans Website",
     description: "A video-themed football fans website for blog post and videos built with Laravel",
