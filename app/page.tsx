@@ -10,7 +10,10 @@ const ROLE = "Full-Stack & Mobile App Developer";
 const LOCATION = "Port Harcourt, Nigeria (UTC+1) · Open to remote roles";
 const EMAIL = "promiseokere0@gmail.com";
 const PHONE = "+234 812 816 2907"; // set to "" to hide it from the public site
-
+const WHATSAPP = "08136005505"; // opens https://wa.me/2348136005505
+const INSTAGRAM = "rex_isle";
+const FACEBOOK = "https://www.facebook.com/share/14wcYHyqbm7/?mibextid=wwXIfr";
+const whatsappLink = `https://wa.me/234${WHATSAPP.replace(/\D/g, "").replace(/^0/, "")}`;
 const SKILLS: [string, string[]][] = [
   ["Mobile", ["React Native", "Expo", "EAS"]],
   ["Frontend", ["React.js", "Next.js", "JavaScript", "TypeScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"]],
@@ -140,19 +143,63 @@ const SECTIONS: Section[] = [
   {
     group: "Contact",
     body: (
-      <div className="holo">
+      <div className="holo contact-card">
         <p className="kicker">Open channel</p>
         <h2>Let&apos;s build your next mission.</h2>
-        <p>{LOCATION}</p>
-        <p className="contact">
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          {PHONE && <a href={`tel:${PHONE.replace(/\s/g, "")}`}>{PHONE}</a>}
-        </p>
-        <a className="btn" href={`mailto:${EMAIL}`}>Send a message</a>
+        <p className="where"><Icon name="pin" /> {LOCATION}</p>
+
+        <div className="rows">
+          <a className="row" href={`mailto:${EMAIL}`}>
+            <span className="chip"><Icon name="mail" /></span>
+            <span className="txt"><small>Email</small>{EMAIL}</span>
+            <span className="go"><Icon name="arrow" /></span>
+          </a>
+          {PHONE && (
+            <a className="row" href={`tel:${PHONE.replace(/\s/g, "")}`}>
+              <span className="chip"><Icon name="phone" /></span>
+              <span className="txt"><small>Phone</small>{PHONE}</span>
+              <span className="go"><Icon name="arrow" /></span>
+            </a>
+          )}
+        </div>
+
+        <div className="socials">
+          <a className="soc wa" href={whatsappLink} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${WHATSAPP}`}>
+            <Icon name="whatsapp" /><span>WhatsApp</span>
+          </a>
+          <a className="soc ig" href={`https://instagram.com/${INSTAGRAM}`} target="_blank" rel="noreferrer" aria-label={`Instagram @${INSTAGRAM}`}>
+            <Icon name="instagram" /><span>Instagram</span>
+          </a>
+          <a className="soc fb" href={FACEBOOK} target="_blank" rel="noreferrer" aria-label="Facebook">
+            <Icon name="facebook" /><span>Facebook</span>
+          </a>
+        </div>
+
+        <a className="btn wide" href={`mailto:${EMAIL}`}>Send a message</a>
       </div>
     ),
   },
 ];
+
+/* Small line icons (24x24), drawn inline so no icon package is needed */
+function Icon({ name }: { name: "pin" | "mail" | "phone" | "arrow" | "whatsapp" | "instagram" | "facebook" }) {
+  const phone = "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z";
+  const shapes: Record<string, ReactNode> = {
+    pin: (<><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></>),
+    mail: (<><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></>),
+    phone: <path d={phone} />,
+    arrow: (<><path d="M7 17 17 7" /><path d="M7 7h10v10" /></>),
+    whatsapp: (<><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d={phone} transform="translate(7 6.6) scale(.42)" /></>),
+    instagram: (<><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></>),
+    facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
+  };
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+      strokeLinejoin="round" aria-hidden="true">
+      {shapes[name]}
+    </svg>
+  );
+}
 
 const GROUPS = Array.from(new Set(SECTIONS.map((s) => s.group)));
 
@@ -807,8 +854,31 @@ ol { list-style: none; margin: 0; padding: 0; }
 ol li { display: grid; padding: 8px 0 8px 14px; margin: 0; border-left: 2px solid #4ff7e8; }
 ol small { font: 11px ui-monospace, Menlo, monospace; color: #a77bff; }
 ol em { font-size: 13px; color: #92a4cb; }
-.contact { display: grid; gap: 4px; overflow-wrap: anywhere; }
 a { color: #4ff7e8; }
+
+.contact-card { backdrop-filter: blur(14px); }
+.contact-card svg { width: 20px; height: 20px; flex: none; }
+.where { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: #92a4cb; font-size: 14px; }
+.where svg { color: #4ff7e8; }
+.rows { display: grid; gap: 10px; margin-bottom: 12px; }
+.row, .soc { color: #eef4ff; text-decoration: none; border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.05); border-radius: 12px; transition: transform .2s, border-color .2s, background .2s, box-shadow .2s; }
+.row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; }
+.row:hover { transform: translateY(-2px); border-color: rgba(79,247,232,.6); background: rgba(79,247,232,.08); }
+.chip { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 10px;
+  background: rgba(79,247,232,.12); color: #4ff7e8; }
+.txt { display: flex; flex-direction: column; min-width: 0; flex: 1; overflow-wrap: anywhere; font-size: 15px; }
+.txt small { color: #92a4cb; font: 11px ui-monospace, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.go { color: #92a4cb; display: grid; }
+.row:hover .go { color: #4ff7e8; }
+.socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.soc { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px; font-size: 12px; }
+.contact-card .soc svg { width: 26px; height: 26px; }
+.soc:hover { transform: translateY(-3px); }
+.soc.wa:hover { color: #25d366; border-color: #25d366; box-shadow: 0 0 22px rgba(37,211,102,.3); }
+.soc.ig:hover { color: #ff5c8a; border-color: #ff5c8a; box-shadow: 0 0 22px rgba(255,92,138,.3); }
+.soc.fb:hover { color: #4a9bff; border-color: #4a9bff; box-shadow: 0 0 22px rgba(74,155,255,.3); }
+.btn.wide { display: block; margin-top: 0; text-align: center; }
 .btn { display: inline-block; margin-top: 6px; padding: 11px 20px; border-radius: 5px; background: #4ff7e8;
   color: #031019; font-weight: 700; text-decoration: none; }
 
@@ -816,6 +886,12 @@ a { color: #4ff7e8; }
   .panel { padding: 64px 14px 27svh; }
   .inner { margin: auto; }
   .holo { padding: 16px; }
+  .where { margin-bottom: 10px; font-size: 13px; }
+  .row { padding: 7px 10px; }
+  .chip { width: 32px; height: 32px; }
+  .txt { font-size: 14px; }
+  .soc { padding: 10px 4px; gap: 5px; }
+  .contact-card .soc svg { width: 22px; height: 22px; }
   .term { padding: 14px; }
   .term p { padding-left: 12px; font-size: 13px; line-height: 1.5; margin-bottom: 8px; }
   .term-bar { margin-bottom: 10px; font-size: 13px; }
